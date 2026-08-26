@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>Word - Document</title>
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<!-- ===================== TOP BAR ===================== -->
+<header class="topbar">
+  <button class="icon-btn hamburger" id="menuBtn" title="Menu" aria-label="Menu">
+    <svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>
+  </button>
+  <div class="tab-pill" id="tabPill">
+    <span id="currentTabName">Home</span>
+    <svg viewBox="0 0 24 24" width="16" height="16"><path d="M7 10l5 5 5-5" fill="#1565d8"/></svg>
+  </div>
+  <div class="top-right">
+    <button class="icon-btn" id="saveTop" title="Save"><svg viewBox="0 0 24 24"><path fill="#fff" d="M17 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V7l-4-4zM12 19a3 3 0 1 1 0-6 3 3 0 0 1 0 6zM15 9H5V5h10v4z"/></svg></button>
+    <button class="icon-btn" id="undoTop" title="Undo"><svg viewBox="0 0 24 24"><path fill="#fff" d="M12.5 8c-2.65 0-5.05.99-6.9 2.6L2 7v9h9l-3.62-3.62A7.962 7.962 0 0 1 12.5 11c3.54 0 6.55 2.31 7.6 5.5l2.37-.78A10.005 10.005 0 0 0 12.5 8z"/></svg></button>
+    <button class="icon-btn" id="redoTop" title="Redo"><svg viewBox="0 0 24 24"><path fill="#fff" d="M18.4 10.6A8.967 8.967 0 0 0 11.5 8c-3.54 0-6.55 2.31-7.6 5.5L6.27 14.28A7.95 7.95 0 0 1 11.5 11c1.95 0 3.73.72 5.12 1.88L13 16h9V7l-3.6 3.6z"/></svg></button>
+    <button class="icon-btn" id="readMode" title="Reading Mode"><svg viewBox="0 0 24 24"><path fill="#fff" d="M21 5c-1.11-.35-2.33-.5-3.5-.5-1.95 0-4.05.4-5.5 1.5-1.45-1.1-3.55-1.5-5.5-1.5S2.45 4.9 1 6v14.65c0 .25.25.5.5.5.1 0 .15-.05.25-.05C3.1 20.45 5.05 20 6.5 20c1.95 0 4.05.4 5.5 1.5 1.35-.85 3.8-1.5 5.5-1.5 1.65 0 3.35.3 4.75 1.05.1.05.15.05.25.05.25 0 .5-.25.5-.5V6c-.6-.45-1.25-.75-2-1zm0 13.5c-1.1-.35-2.3-.5-3.5-.5-1.7 0-4.15.65-5.5 1.5V8c1.35-.85 3.8-1.5 5.5-1.5 1.2 0 2.4.15 3.5.5v11.5z"/></svg></button>
+  </div>
+</header>
+
+<!-- ===================== TAB STRIP ===================== -->
+<nav class="tab-strip" id="tabStrip">
+  <button class="tab" data-tab="file">File</button>
+  <button class="tab active" data-tab="home">Home</button>
+  <button class="tab" data-tab="insert">Insert</button>
+  <button class="tab" data-tab="draw">Draw</button>
+  <button class="tab" data-tab="design">Design</button>
+  <button class="tab" data-tab="layout">Layout</button>
+  <button class="tab" data-tab="review">Review</button>
+  <button class="tab" data-tab="view">View</button>
+</nav>
+
+<!-- ===================== RIBBON ===================== -->
+<section class="ribbon" id="ribbon">
+  <div class="ribbon-panel active" data-panel="file"></div>
+  <div class="ribbon-panel active" data-panel="home"></div>
+  <div class="ribbon-panel" data-panel="insert"></div>
+  <div class="ribbon-panel" data-panel="draw"></div>
+  <div class="ribbon-panel" data-panel="design"></div>
+  <div class="ribbon-panel" data-panel="layout"></div>
+  <div class="ribbon-panel" data-panel="review"></div>
+  <div class="ribbon-panel" data-panel="view"></div>
+</section>
+<div class="ribbon-grip" id="ribbonGrip" title="Collapse ribbon"></div>
+
+<!-- ===================== DOCUMENT — MULTI PAGE ===================== -->
+<main class="canvas" id="canvas">
+  <div class="doc-wrap" id="docWrap">
+    <div class="doc" id="doc">
+      <div class="pages-bg" id="pagesBg"><div class="page-bg"></div></div>
+      <div class="page-content" contenteditable="true" id="editor" spellcheck="true">
+        <p><br/></p>
+      </div>
+    </div>
+  </div>
+</main>
+
+<!-- ===================== STATUS BAR ===================== -->
+<footer class="statusbar">
+  <button class="status-pill" id="pageInfo">1 / 1 <span class="caret">▾</span></button>
+  <span class="status-info" id="liveWords">0 words</span>
+  <div class="status-spacer"></div>
+  <span class="status-info" id="liveLang">English</span>
+  <button class="status-pill" id="zoomOutBtn" title="Zoom out">−</button>
+  <button class="status-pill" id="zoomPill"><span id="zoomVal">100</span> % <span class="caret">▾</span></button>
+  <button class="status-pill" id="zoomInBtn" title="Zoom in">+</button>
+</footer>
+
+<!-- ===================== SIDE DRAWER ===================== -->
+<aside class="drawer" id="drawer">
+  <div class="drawer-header">Untitled.docx</div>
+  <ul class="drawer-list">
+    <li data-action="new">New Document</li>
+    <li data-action="open">Open</li>
+    <li data-action="save">Save (download)</li>
+    <li data-action="saveas">Save As…</li>
+    <li data-action="export">Export to PDF</li>
+    <li data-action="print">Print</li>
+    <li data-action="share">Share</li>
+    <li data-action="help">Help</li>
+    <li data-action="about">About</li>
+  </ul>
+</aside>
+<div class="drawer-mask" id="drawerMask"></div>
+
+<!-- ===================== SHEETS ===================== -->
+<div class="sheet" id="fontSheet">
+  <div class="sheet-handle"></div>
+  <div class="sheet-header">
+    <span class="sheet-title">Font</span>
+    <a class="sheet-link" href="#" onclick="return false">Get Fonts</a>
+  </div>
+  <div class="sheet-list" id="fontList"></div>
+</div>
+<div class="sheet" id="sizeSheet">
+  <div class="sheet-handle"></div>
+  <div class="sheet-header"><span class="sheet-title">Size</span></div>
+  <div class="sheet-list" id="sizeList"></div>
+</div>
+<div class="sheet" id="zoomSheet">
+  <div class="sheet-handle"></div>
+  <div class="sheet-header"><span class="sheet-title">Zoom</span></div>
+  <div class="zoom-controls">
+    <button class="zoom-btn" data-z="50">50%</button>
+    <button class="zoom-btn" data-z="75">75%</button>
+    <button class="zoom-btn" data-z="100">100%</button>
+    <button class="zoom-btn" data-z="125">125%</button>
+    <button class="zoom-btn" data-z="150">150%</button>
+    <button class="zoom-btn" data-z="200">200%</button>
+  </div>
+</div>
+
+<!-- ===================== COLOR POPUP ===================== -->
+<div class="popup" id="colorPopup">
+  <div class="popup-title" id="colorTitle">Color</div>
+  <div class="palette" id="palette"></div>
+  <div style="margin-top:10px;display:flex;align-items:center;gap:6px">
+    <span style="font-size:12px">Custom:</span>
+    <input type="color" id="customColor" value="#1565d8"/>
+  </div>
+</div>
+
+<!-- ===================== MODAL ===================== -->
+<div class="modal" id="modal">
+  <div class="modal-box">
+    <div class="modal-head"><span id="modalTitle">Title</span><button class="x" id="modalX">&times;</button></div>
+    <div class="modal-body" id="modalBody"></div>
+    <div class="modal-foot" id="modalFoot"></div>
+  </div>
+</div>
+
+<!-- ===================== FIND & REPLACE ===================== -->
+<div class="findbar" id="findbar">
+  <input type="text" id="findInput" placeholder="Find"/>
+  <input type="text" id="replaceInput" placeholder="Replace with"/>
+  <div class="frow">
+    <button id="findPrev">&lt; Prev</button>
+    <button id="findNext">Next &gt;</button>
+  </div>
+  <div class="frow">
+    <button id="replaceOne">Replace</button>
+    <button id="replaceAll" class="primary">Replace All</button>
+    <button id="findClose">Close</button>
+  </div>
+  <div style="font-size:11px;color:#777" id="findInfo">0 results</div>
+</div>
+
+<div class="toast" id="toast"></div>
+<div class="popup-mask" id="popupMask"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
